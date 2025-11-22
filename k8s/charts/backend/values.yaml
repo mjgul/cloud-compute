@@ -1,0 +1,21 @@
+replicaCount: 2
+
+image:
+  repository: vehicle-backend
+  pullPolicy: IfNotPresent
+  tag: "latest"
+
+service:
+  type: ClusterIP
+  port: 8000
+
+env:
+  DB_CONNECTION_STRING: "postgresql://user:password@azure-postgres-host:5432/vehicledb"
+
+resources:
+  limits:
+    cpu: 200m
+    memory: 256Mi
+  requests:
+    cpu: 100m
+    memory: 128Mi
